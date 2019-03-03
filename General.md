@@ -2,4 +2,4 @@
 
 List of general methods
 
-### list of methods
+### Methods
