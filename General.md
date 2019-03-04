@@ -6,7 +6,7 @@ List of general methods
 
 ### Check app version
 
-`checkAppVersion(username: String, version: String, callback: Callback<VersionCheckResponse>): CancellableTask`
+`.checkAppVersion(username: String, version: String, callback: Callback<VersionCheckResponse>): CancellableTask`
 
 #### **_Description_**
 
@@ -19,7 +19,7 @@ List of general methods
 
 ### Register the FCM Token
 
-`registerFCMToken(token: String, deviceId: String, callback: Callback<Void>): CancellableTask`
+`.registerFCMToken(token: String, deviceId: String, callback: Callback<Void>): CancellableTask`
 
 #### **_Description_**
 
@@ -31,7 +31,7 @@ List of general methods
 | -------------| ------- | ------------- |
 
 ### Get Nearest Store
-`getNearestStore(lat: Double, lng: Double, callback: Callback<StoreReponse>): CancellableTask`
+`.getNearestStore(lat: Double, lng: Double, callback: Callback<StoreReponse>): CancellableTask`
 
 #### **_Description_**
 
@@ -43,7 +43,7 @@ List of general methods
 | -------------| ------- | ------------- |
 
 ### Get All Stores
-`getAllStores(callback: Callback<StoreListResponse>): CancellableTask`
+`.getAllStores(callback: Callback<StoreListResponse>): CancellableTask`
 
 #### **_Description_**
 
