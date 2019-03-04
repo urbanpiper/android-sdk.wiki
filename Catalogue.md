@@ -8,6 +8,7 @@ List of methods for retrieving items for placing orders.
 
 `.getCategories(locationId: Int, callback: Callback<CategoriesResponse>): CancellableTask`
 
+#### **_Description_**
 This method returns the list of active categories of items from which an order can be placed. Since this method is usually one of the first endpoints to be accessed, the biz related ordering metadata is passed-in along with the categories list. This is done so as to reduce the number of outbound requests required to fetch the basic information for an ordering platform.
 
 NOTE: The biz data returned by this method is identical to that returned by the nearest store endpoint. You can use either of them for caching and referencing.
@@ -34,33 +35,105 @@ load_from_web | boolean | Determines whether the content for this category shoul
 web_url | string | The URL from where the category data needs to be fetched if load_from_web is set to true.
 sub_categories | array[category] | A list of sub-categories associated with this category. Each sub-category has a structure similar to the category object itself. 
 
-#### Get Category Items
+### Get Category Items
 `.getCategoryItems(categoryId: Int, locationId: String, offset: Int, limit: Int, callback: Callback<CategoryItemResponse>): CancellableTask`
 
+#### **_Description_**
 This endpoint returns the list of active items belonging to a particular category. This endpoint can find use in scenarios:
 
 When the entire menu for a restaurant is to be displayed.
 When the location specific list of items need to be shown for accepting an order.
 
+#### **_Params_**
+categoryId - The ID for which the items need to be fetched
+locationId - The ID for the location for which the items need to be fetched.
 
+#### **_Response_**
+CategoryResponse
 
-#### Get Filter and Sort Options
+| Parameter | type | Value |
+| -------------| ------- | ------------- |
+
+### Get Filter and Sort Options
 `.getFilterAndSortOptions(categoryId: Int, callback: Callback<FilterAndSortOptionsResponse>) : CancellableTask`
 
-#### Get Filtered Items
+#### **_Description_**
+
+#### **_Params_**
+
+#### **_Response_**
+
+| Parameter | type | Value |
+| -------------| ------- | ------------- |
+
+### Get Filtered Items
 `.getFilteredItems(categoryId: Int, locationId: String, filterBy: String, offset: Int, limit: Int, callback: Callback<CategoryItemResponse>): CancellableTask`
 
-#### Get Sorted Items 
+#### **_Description_**
+
+#### **_Params_**
+
+#### **_Response_**
+
+| Parameter | type | Value |
+| -------------| ------- | ------------- |
+
+### Get Sorted Items 
 `.getSortedItems(categoryId: Int, locationId: String, sortBy: String, offset: Int, limit: Int, callback: Callback<CategoryItemResponse>): CancellableTask`
 
-#### Get Recommended Items
+#### **_Description_**
+
+#### **_Params_**
+
+#### **_Response_**
+
+| Parameter | type | Value |
+| -------------| ------- | ------------- |
+
+### Get Recommended Items
 `.getRecommendedItems(locationId: Int, callback: Callback<RecommendedItemResponse>): CancellableTask`
 
-#### Get Related Items
+#### **_Description_**
+
+#### **_Params_**
+
+#### **_Response_**
+
+| Parameter | type | Value |
+| -------------| ------- | ------------- |
+
+### Get Related Items
 `.getRelatedItems(itemId: String, locationId: Int, callback: Callback<RecommendedItemResponse>): CancellableTask`
 
-#### Get item Details
+#### **_Description_**
+
+#### **_Params_**
+
+#### **_Response_**
+
+| Parameter | type | Value |
+| -------------| ------- | ------------- |
+
+### Get item Details
 `.getItemDetails(itemId: Int, locationId: Int, callback: Callback<ItemDetailsResponse>): CancellableTask`
 
-#### Search items
+#### **_Description_**
+
+#### **_Params_**
+
+#### **_Response_**
+
+| Parameter | type | Value |
+| -------------| ------- | ------------- |
+
+### Search items
 `.searchItems(query: String, locationId: Int, callback: Callback<CategorySearchResponse>): CancellableTask`
+
+#### **_Description_**
+
+#### **_Params_**
+
+#### **_Response_**
+
+| Parameter | type | Value |
+| -------------| ------- | ------------- |
