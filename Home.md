@@ -17,10 +17,9 @@ The SDK should be init inside the extended application class.
 The **UPClientBuilder** must be used to create an object of the type **UPClient**
 
 The required parameters are
- - Biz id
-- API username
+- Biz id 
+- API username 
 - API key
-- language
 - Application context
 - callback - It returns user info if user is signed in, or if the user session has expired it will return
 a 401
