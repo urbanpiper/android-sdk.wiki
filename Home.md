@@ -29,7 +29,7 @@ Example
 
 Init SDK in kotlin
 
-```
+```kotlin
  upClient = UPClientBuilder()
             .setBizId("76720224")
             .setApiUserName("biz_adm_clients_yjXwAgQzHqYM")
@@ -52,7 +52,7 @@ Init SDK in kotlin
 Init SDK in java
 
 
-``` 
+```java 
     UPClient client = new UPClientBuilder()
             .setBizId("")
             .setApiKey("")
