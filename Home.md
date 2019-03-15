@@ -80,11 +80,11 @@ There are two types of each method
 The result is returned as a callback which is passed in as a param.
 
 Eg: 
-```
+```kotlin
  upclient.getBanners(callback): CancellableTask
 ```
 Callback is a custom callback class in the SDK
-```
+```kotlin
    
 upClient.getBanners(object: Callback<BannerResponse>{
       override fun success(response: BannerResponse) {
@@ -101,7 +101,7 @@ upClient.getBanners(object: Callback<BannerResponse>{
 2. This method returns an RXJava observable through which the result of the network response can be observed.
 
 Eg: 
-```
+```kotlin
 upclient.getBanners(): Observable<BannerResponse>
 ```
 
