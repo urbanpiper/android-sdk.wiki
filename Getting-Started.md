@@ -85,6 +85,7 @@ Eg:
 ```
 2. This method returns an RXJava observable through which the result of the network response can be observed.
 
+Eg: 
 ```
 upclient.getBanners(): Observable<BannerResponse>
 ```
