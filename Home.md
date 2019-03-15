@@ -83,13 +83,29 @@ Eg:
 ```
  upclient.getBanners(callback): CancellableTask
 ```
+Callback is a custom callback class in the SDK
+```
+   
+upClient.getBanners(object: Callback<BannerResponse>{
+      override fun success(response: BannerResponse) {
+         // Returns successful response       
+      }
+
+      override fun failure(upClientError: UpClientError) {
+         // Returns failure response. The failure response is a custom class in the SDK called UpClientError       
+      }
+})
+    
+```
+
 2. This method returns an RXJava observable through which the result of the network response can be observed.
 
 Eg: 
 ```
 upclient.getBanners(): Observable<BannerResponse>
 ```
-Refer the class docs to get all the methods
+
+Refer the class docs to get a list of all the methods
 
 
 
