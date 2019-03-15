@@ -89,7 +89,7 @@ Eg:
 ```
 upclient.getBanners(): Observable<BannerResponse>
 ```
-
+Refer the class docs to get all the methods
 
 
 
