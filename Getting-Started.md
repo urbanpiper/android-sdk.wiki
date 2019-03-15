@@ -16,32 +16,81 @@ The SDK should be init inside the extended application class.
 
 The **UPClientBuilder** must be used to create an object of the type **UPClient**
 
+The required parameters are
+ - Biz id
+- API username
+- API key
+- language
+- Application context
+- callback - It returns user info if user is signed in, or if the user session has expired it will return
+a 401
+
 Example 
 
 Init SDK in kotlin
 
 ```
-val upClient: UPClient = UPClientBuilder()
-.setBizId("Replace with your biz id")
-.setApiUserName("Replace with your api username")
-.setApiKey("Replace with your api key")
-.setLanguage("Replace with your language")
-.build()
+ upClient = UPClientBuilder()
+            .setBizId("76720224")
+            .setApiUserName("biz_adm_clients_yjXwAgQzHqYM")
+            .setApiKey("5ee66ab0ec691963ebe2e9485ae0fdfe232d8fa8")
+            .setLanguage("en")
+            .setApplicationContext(this)
+            .setCallback(object : Callback<UserBizInfoResponse> {
+                override fun success(response: UserBizInfoResponse) {
+                    Log.d("callback response", " $response")
+                }
+
+                override fun failure(upClientError: UpClientError) {
+                    upClientError.getResponseCode()
+                    Log.e("", " Failure response  ${upClientError.getResponseCode()}")
+                }
+            })
+            .build()
 ```
 
 Init SDK in java
 
 
 ``` 
-UPClient upClient = new UPClientBuilder()
-.setBizId("76720224")
-.setApiUserName("biz_adm_clients_yjXwAgQzHqYM")
-.setApiKey("5ee66ab0ec691963ebe2e9485ae0fdfe232d8fa8")
-.setLanguage("en")
-.build()
+    UPClient client = new UPClientBuilder()
+            .setBizId("")
+            .setApiKey("")
+            .setApiUserName("")
+            .setApiKey("")
+            .setLanguage("")
+            .setApplicationContext(context)
+            .setCallback(new Callback<UserBizInfoResponse>() {
+                @Override
+                public void success(UserBizInfoResponse response) {
+
+                }
+
+                @Override
+                public void failure(@NotNull UpClientError upClientError) {
+
+                }
+            });
+```
+### Usage
+
+All the methods are available through **UPClient** object after init.
+There are two types of each method
+1. This method returns an CancellableTask using which the task can be cancelled. 
+The result is returned as a callback which is passed in as a param.
+
+Eg: 
+```
+ upclient.getBanners(callback): CancellableTask
+```
+2. This method returns an RXJava observable through which the result of the network response can be observed.
+
+```
+upclient.getBanners(): Observable<BannerResponse>
 ```
 
-The api also returns a callback, which will be filled in later
+
+
 
 
 
