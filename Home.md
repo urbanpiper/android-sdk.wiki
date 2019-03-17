@@ -52,24 +52,24 @@ Init SDK in java
 
 
 ```java 
-    UPClient client = new UPClientBuilder()
-            .setBizId("")
-            .setApiKey("")
-            .setApiUserName("")
-            .setApiKey("")
-            .setLanguage("")
-            .setApplicationContext(context)
-            .setCallback(new Callback<UserBizInfoResponse>() {
-                @Override
-                public void success(UserBizInfoResponse response) {
+  UPClient client = new UPClientBuilder()
+          .setBizId("")
+          .setApiKey("")
+          .setApiUserName("")
+          .setApiKey("")
+          .setLanguage("")
+          .setApplicationContext(context)
+          .setCallback(new Callback<UserBizInfoResponse>() {
+              @Override
+              public void success(UserBizInfoResponse response) {
 
-                }
+              }
 
-                @Override
-                public void failure(@NotNull UpClientError upClientError) {
+              @Override
+              public void failure(@NotNull UpClientError upClientError) {
 
-                }
-            });
+              }
+          });
 ```
 ### Usage
 
