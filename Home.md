@@ -21,8 +21,7 @@ The required parameters are
 - API username 
 - API key
 - Application context
-- callback - It returns user info if user is signed in, or if the user session has expired it will return
-a 401
+- callback - It returns user info if user is signed in, or it returns an error
 - language (Optional - The default language is english)
 
 Example 
@@ -105,7 +104,7 @@ Eg:
 upclient.getBanners(): Observable<BannerResponse>
 ```
 
-Refer the class docs to get a list of all the methods
+
 
 
 
