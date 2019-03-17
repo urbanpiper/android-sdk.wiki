@@ -54,7 +54,15 @@ regBuilder.resendOTP(phone: String): Observable<RegistrationResponse>
 
 ## Social Authentication
 
+The developer key's for Facebook and Google must be configured separately and it is out of scope of this doc.
 
+The SocialRegBuilder can be used to preform social login 
+
+The SocialRegBuilder is available through the upClient object after init by calling the method.
+It returns an instance of the SocialRegBuilder
+```kotlin
+upClient.getSocialRegBuilder()
+```
 
 
 ### Social Login
