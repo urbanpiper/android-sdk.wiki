@@ -29,7 +29,7 @@ Example
 
 Init SDK in kotlin
 
-```
+```kotlin
  upClient = UPClientBuilder()
             .setBizId("76720224")
             .setApiUserName("biz_adm_clients_yjXwAgQzHqYM")
@@ -52,7 +52,7 @@ Init SDK in kotlin
 Init SDK in java
 
 
-``` 
+```java
     UPClient client = new UPClientBuilder()
             .setBizId("")
             .setApiKey("")
@@ -80,13 +80,13 @@ There are two types of each method
 The result is returned as a callback which is passed in as a param.
 
 Eg: 
-```
+```kotlin
  upclient.getBanners(callback): CancellableTask
 ```
 2. This method returns an RXJava observable through which the result of the network response can be observed.
 
 Eg: 
-```
+```kotlin
 upclient.getBanners(): Observable<BannerResponse>
 ```
 
