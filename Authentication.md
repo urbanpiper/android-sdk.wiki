@@ -74,7 +74,7 @@ socialRegBuilder.socialLogin(email: String, provider: String, accessToken: Strin
 ### Social Login
 
 
-### Reset Password
+## Reset Password
 The ResetPasswordBuilder can be used to reset password
 
 The ResetPasswordBuilder is available through the upClient object after init by calling the method.
