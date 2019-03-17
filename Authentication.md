@@ -64,5 +64,11 @@ It returns an instance of the SocialRegBuilder
 upClient.getSocialRegBuilder()
 ```
 
+If the user has already finished signed up before, This method can be used for login
+
+```kotlin
+socialRegBuilder.socialLogin(email: String, provider: String, accessToken: String): Observable<SocialAuthResponse> 
+```
+
 
 ### Social Login
