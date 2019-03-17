@@ -21,7 +21,7 @@ upClient.login(phone: String, password: String): Observable<AuthSuccessResponse>
 
 The RegistrationBuilder can be used for Sign Up.
 
-To RegistrationBuilder is available through the upClient object after init by calling the method.
+The RegistrationBuilder is available through the upClient object after init by calling the method.
 It returns an instance of the RegistrationBuilder.
 
 ```kotlin
@@ -72,3 +72,36 @@ socialRegBuilder.socialLogin(email: String, provider: String, accessToken: Strin
 
 
 ### Social Login
+
+
+### Reset Password
+The ResetPasswordBuilder can be used to reset password
+
+The ResetPasswordBuilder is available through the upClient object after init by calling the method.
+It returns an instance of the ResetPasswordBuilder.
+
+```kotlin
+upClient.getResetPasswordBuilder()
+```
+
+Password may need to be reset because the user has forgotten the password
+
+Reset password is a two step process
+1. Make a request to send the reset password token
+2. Verify the token sent via SMS/Email and update the password
+
+Step 1 - The reset password token(code) can be sent to user by calling the method below
+
+```kotlin
+resetPasswordBuilder.getResetPasswordToken(phone: String): Observable<GenericResponse>
+```
+
+Step 2 - The token from the user and the new password should be sent with the below method. The server requires that the same password should be sent twice so it can be verified.
+
+```kotlin
+resetPasswordBuilder.resetPassword(phone: String, newPassword: String, confirmPassword: String, token: String): Observable<GenericResponse> 
+```
+
+
+
+
