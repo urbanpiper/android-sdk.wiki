@@ -34,7 +34,7 @@ Init SDK in kotlin
             .setBizId("76720224")
             .setApiUserName("")
             .setApiKey("")
-            .setLanguage("")
+            .setLanguage("") (Optional - The default language is english)
             .setApplicationContext(this)
             .setCallback(object : Callback<UserBizInfoResponse> {
                 override fun success(response: UserBizInfoResponse) {
@@ -58,7 +58,7 @@ Init SDK in java
           .setApiKey("")
           .setApiUserName("")
           .setApiKey("")
-          .setLanguage("")
+          .setLanguage("") (Optional - The default language is english)
           .setApplicationContext(context)
           .setCallback(new Callback<UserBizInfoResponse>() {
               @Override
