@@ -31,9 +31,9 @@ Init SDK in kotlin
 ```kotlin
  upClient = UPClientBuilder()
             .setBizId("76720224")
-            .setApiUserName("biz_adm_clients_yjXwAgQzHqYM")
-            .setApiKey("5ee66ab0ec691963ebe2e9485ae0fdfe232d8fa8")
-            .setLanguage("en")
+            .setApiUserName("")
+            .setApiKey("")
+            .setLanguage("")
             .setApplicationContext(this)
             .setCallback(object : Callback<UserBizInfoResponse> {
                 override fun success(response: UserBizInfoResponse) {
