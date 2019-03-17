@@ -23,6 +23,7 @@ The required parameters are
 - Application context
 - callback - It returns user info if user is signed in, or if the user session has expired it will return
 a 401
+- language (Optional - The default language is english)
 
 Example 
 
