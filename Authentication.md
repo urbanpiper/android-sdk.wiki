@@ -1,8 +1,7 @@
 # Authentication
 
-To make login easier builders are provided, RegistrationBuilder for phone authentication
-and SocialRegBuilder for social authentication. It is recommended that you use these 
-classes to perform authentication with the Urban piper backend. 
+To make authentication easier builders are provided, RegistrationBuilder for phone authentication
+, SocialRegBuilder for social authentication and ResetPasswordBuilder to reset password
 
 There are two types of authentication
 1. Phone Authentication 
