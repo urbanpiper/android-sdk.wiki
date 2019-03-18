@@ -1,6 +1,6 @@
 ## Catalogue
 
-This returns a list of items. 
+This returns a list of active categories and items from a store from which an order can be placed. 
 
 ### Get Categories
 
