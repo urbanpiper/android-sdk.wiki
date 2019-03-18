@@ -1,5 +1,5 @@
 * [Getting started](https://github.com/urbanpiper/android-sdk/wiki)
-* [Authentication](https://github.com/urbanpiper/android-sdk/wiki/Authentication)
+* [User](https://github.com/urbanpiper/android-sdk/wiki/User)
      - [Phone Auth](https://github.com/urbanpiper/android-sdk/wiki/Authentication#phone-authentication)
      - [Social Auth](https://github.com/urbanpiper/android-sdk/wiki/Authentication#social-authentication)
 * [Catalogue](https://github.com/urbanpiper/android-sdk/wiki/Catalogue)
