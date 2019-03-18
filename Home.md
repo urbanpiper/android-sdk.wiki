@@ -104,6 +104,16 @@ Eg:
 upclient.getBanners(): Observable<BannerResponse>
 ```
 
+### User
+
+Once the SDK is initialized and if the user is logged in the user info can be accessed by using the method
+
+```kotlin
+upclient.getUser()
+```
+
+
+
 
 
 
