@@ -85,7 +85,7 @@ This method returns an CancellableTask using which the task can be cancelled.
 Eg: 
 
 ```kotlin
-upClient.getBanners(object: Callback<BannerResponse>{
+upClient.getBanners(object: Callback<BannerResponse>) {
       override fun success(response: BannerResponse) {
          // Returns successful response       
       }
