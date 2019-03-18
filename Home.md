@@ -1,22 +1,33 @@
-Welcome to the android-sdk wiki!
+Welcome to the urban piper android-sdk wiki!
 
 # Android SDK for UP
 
 ## Basic Setup
 
-The Urban piper android SDK is written in kotlin and it is fully interoperable in java.
+The Urban piper android SDK is written in Kotlin and it is fully interoperable in java.
 
 ### Add the dependency
 
 This will be written later, as we have not hosted the project anywhere
 
-### Init
+### Initialisation
 
-The SDK should be init inside the extended application class. 
+The SDK should be initialised inside the extended application class. 
 
-The **UPClientBuilder** must be used to create an object of the type **UPClient**
+The ```UPClientBuilder``` must be used to create an object of the type ```UPClient```
 
 The required parameters are
+
+| Params  | Description |
+| ------------- | ------------- |
+| Biz id | Business id of the merchant for whom the app is being built |
+| API username  | API username used internally in the SDK to connect to the backend |
+| API key | API key used internally in the SDK to connect to the backend |
+| Application Context| Application context from the application class |
+| Callback | callback of type Callback<UserBizInfoResponse>   |
+| Language |    |
+
+
 - Biz id 
 - API username 
 - API key
@@ -30,10 +41,10 @@ Init SDK in kotlin
 
 ```kotlin
  upClient = UPClientBuilder()
-            .setBizId("76720224")
-            .setApiUserName("")
-            .setApiKey("")
-            .setLanguage("") (Optional - The default language is english)
+            .setBizId("76230224")
+            .setApiUserName("biz_adm_clients_yj1234QzHqYM")
+            .setApiKey("5ee66ab0ec691963ebe2e9485ae0fdfe897d8fa8")
+            .setLanguage("en") (Optional - The default language is english)
             .setApplicationContext(this)
             .setCallback(object : Callback<UserBizInfoResponse> {
                 override fun success(response: UserBizInfoResponse) {
@@ -50,14 +61,12 @@ Init SDK in kotlin
 
 Init SDK in java
 
-
 ```java 
-  UPClient client = new UPClientBuilder()
-          .setBizId("")
-          .setApiKey("")
-          .setApiUserName("")
-          .setApiKey("")
-          .setLanguage("") (Optional - The default language is english)
+  UPClient upClient = new UPClientBuilder()
+          .setBizId("76230224")
+          .setApiUserName("biz_adm_clients_yj1234QzHqYM")
+          .setApiKey("5ee66ab0ec691963ebe2e9485ae0fdfe897d8fa8")
+          .setLanguage("en") (Optional - The default language is english)
           .setApplicationContext(context)
           .setCallback(new Callback<UserBizInfoResponse>() {
               @Override
@@ -73,18 +82,21 @@ Init SDK in java
 ```
 ### Usage
 
-All the methods are available through **UPClient** object after init.
-There are two types of each method
-1. This method returns an CancellableTask using which the task can be cancelled. 
-The result is returned as a callback which is passed in as a param.
+All the methods are available through ```UPClient``` object after init.
+
+Each method can be called in two different ways
+
+**Case 1** - The result is returned as a callback which is passed in as a param.
+This method returns an CancellableTask using which the task can be cancelled. 
 
 Eg: 
 ```kotlin
  upclient.getBanners(callback): CancellableTask
 ```
+
 Callback is a custom callback class in the SDK
+
 ```kotlin
-   
 upClient.getBanners(object: Callback<BannerResponse>{
       override fun success(response: BannerResponse) {
          // Returns successful response       
@@ -93,8 +105,7 @@ upClient.getBanners(object: Callback<BannerResponse>{
       override fun failure(upClientError: UpClientError) {
          // Returns failure response. The failure response is a custom class in the SDK called UpClientError       
       }
-})
-    
+})  
 ```
 
 2. This method returns an RXJava observable through which the result of the network response can be observed.
