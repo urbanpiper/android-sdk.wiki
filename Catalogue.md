@@ -1,8 +1,10 @@
 ## Catalogue
 
+This returns a list of items. 
+
 ### Get Categories
 
-This method returns the list of active categories of items from which an order can be placed.
+This method returns the list of active categories and items of items from which an order can be placed.
 
 ```kotlin
 getCategories(locationId: Int): Observable<CategoriesResponse>
