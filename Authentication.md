@@ -70,9 +70,53 @@ socialRegBuilder.socialLogin(email: String, provider: String, accessToken: Strin
 ```
 
 
-### Social Login
+### Social Registration
+Social registration can be performed using social reg builder.
+Registering a social user starts with a call to verifyPhone number.
 
+```kotlin
+socialRegBuilder.verifyPhone(
+        email: String, phone: String, provider: String, accessToken: String
+): Observable<SocialAuthResponse>
+```
 
+Based on the result of the verifyPhone api call the social user registration varies in two way.
+
+The verifyPhone api returns an 'SocialAuthResponse' object, the object contains the 'message' variable
+
+Case 1 - In the Case where the message variable is ```new_registration_required``` the user has to be registered to the business by calling the method 'createSocialUser' and the methods 'verifyRegOTP' and 'resendRegOTP' should be used to used to verify the account and resend the otp.
+
+Creating a social user sends an OTP to the user through SMS/Email
+```kotlin
+socialRegBuilder.createSocialUser(
+        phone: String, email: String, password: String, name: String
+    ): Observable<RegistrationResponse> 
+```
+
+The pin received by the user has to be verified, this is done by calling the method below
+
+```kotlin
+socialRegBuilder.verifyRegOTP(phone: String, name: String, pin: String): Observable<RegistrationResponse>
+```
+If the pin has to be resent to the user the below method can be used. It is recommended that the you wait 60 seconds before trying to resend the OTP
+
+```kotlin
+socialRegBuilder.resendRegOTP(phone: String): Observable<RegistrationResponse>
+```
+Case 2 - For cases where the message variable is other than 'new_registration_required' the phone number is already present in the system an the user's phone number needs to be verified using the functions verifySocialOTP and to resend a new OTP the function resendSocialOTP should be used.
+
+```kotlin
+socialRegBuilder.verifySocialOTP(
+     email: String, provider: String, accessToken: String, action: String, phone: String, otp: String
+): Observable<SocialAuthResponse>
+```
+
+If the pin has to be resent to the user the below method can be used. It is recommended that the you wait 60 seconds before trying to resend the OTP
+```kotlin
+socialRegBuilder.resendSocialOtp(
+     email: String, phone: String, provider: String, accessToken: String
+): Observable<SocialAuthResponse>
+```
 ## Reset Password
 The ResetPasswordBuilder can be used to reset password
 
