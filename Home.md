@@ -103,6 +103,8 @@ Eg:
 upclient.getBanners(): Observable<BannerResponse>
 ```
 
+_**From here on all examples will be written in kotlin with its RXJava implementation.**_
+
 ### User
 
 Once the SDK is initialized and if the user is logged in the user info can be accessed by using the method
