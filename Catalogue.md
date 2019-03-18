@@ -28,7 +28,7 @@ getItemDetails(itemId: Int, locationId: Int): Observable<ItemDetailsResponse>
 
 This method handles requests made for searching items in the current inventory.
 ```kotlin
-fun searchItems(query: String, locationId: Int): Observable<CategorySearchResponse>
+searchItems(query: String, locationId: Int): Observable<CategorySearchResponse>
 ```
 
 ### Get Recommended Items
@@ -52,7 +52,7 @@ getFilterAndSortOptions(categoryId: Int ) : Observable<FilterAndSortOptionsRespo
 returns a list of active items filtered based on the filters passed
 
 ```kotlin
-fun getFilteredItems(categoryId: Int, locationId: String, filterBy: String, offset: Int, limit: Int): Observable<CategoryItemResponse>
+getFilteredItems(categoryId: Int, locationId: String, filterBy: String, offset: Int, limit: Int): Observable<CategoryItemResponse>
 ``` 
 
 ### Get Sorted Items
@@ -60,7 +60,7 @@ fun getFilteredItems(categoryId: Int, locationId: String, filterBy: String, offs
 returns a list of active items sorted based on the sort option passed
 
 ```kotlin
-fun getSortedItems(categoryId: Int, locationId: String, sortBy: String, offset: Int, limit: Int): Observable<CategoryItemResponse>
+getSortedItems(categoryId: Int, locationId: String, sortBy: String, offset: Int, limit: Int): Observable<CategoryItemResponse>
 ```
 
 ### Get Recommended Items
@@ -68,7 +68,7 @@ fun getSortedItems(categoryId: Int, locationId: String, sortBy: String, offset: 
 returns a list of active recommended items which are sent based on the location id (based on the store)
 
 ```kotlin
-fun getRecommendedItems(locationId: Int): Observable<RecommendedItemResponse>
+getRecommendedItems(locationId: Int): Observable<RecommendedItemResponse>
 ```
 
 ### Get related Items
@@ -76,5 +76,5 @@ returns a list of items which are sent based on the location id and other items
 Multiple item id's can be passed as comma separated values Eg( id1,id2,id3 )
 
 ```kotlin
-fun getRelatedItems(itemId: String, locationId: Int): Observable<RecommendedItemResponse>
+getRelatedItems(itemId: String, locationId: Int): Observable<RecommendedItemResponse>
 ```
