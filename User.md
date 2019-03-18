@@ -1,11 +1,11 @@
-# Authentication
+# User
 
-To make authentication easier builders are provided, RegistrationBuilder for phone authentication
-, SocialRegBuilder for social authentication and ResetPasswordBuilder to reset password
+To make authentication easier builders are provided, ```RegistrationBuilder``` for phone authentication
+, ```SocialRegBuilder``` for social authentication and ```ResetPasswordBuilder``` to reset password
 
 There are two types of authentication
-1. Phone Authentication 
-2. Social Authentication
+- Phone Authentication 
+- Social Authentication
  
 ## Phone Authentication
 
@@ -26,6 +26,7 @@ It returns an instance of the RegistrationBuilder.
 ```kotlin
 upClient.getRegistrationBuilder()
 ```
+
 Sign up is a multi step process
 
 1. Create a new user 
@@ -33,13 +34,13 @@ Sign up is a multi step process
 
 The methods below can be accessed from the RegistrationBuilder
 
-Step 1 - A new user can be created by calling the method below, it creates a new user and it automatically sends an OTP for verification via SMS/EMAIL. 
+**Step 1** - A new user can be created by calling the method below, it creates a new user and it automatically sends an OTP for verification via SMS/EMAIL. 
 
 ```kotlin
 regBuilder.createUser(phone: String, email: String, password: String, name: String): Observable<RegistrationResponse> 
 ``` 
 
-Step 2 - The OTP must be sent back to the UP server to validate the user.
+**Step 2** - The OTP must be sent back to the UP server to validate the user.
 
 ```kotlin
 regBuilder.verifyOTP(phone: String, name: String, pin: String): Observable<RegistrationResponse>
@@ -69,7 +70,6 @@ If the user has already finished signed up before, This method can be used for l
 socialRegBuilder.socialLogin(email: String, provider: String, accessToken: String): Observable<SocialAuthResponse> 
 ```
 
-
 ### Social Registration
 Social registration can be performed using social reg builder.
 Registering a social user starts with a call to verifyPhone number.
@@ -84,7 +84,7 @@ Based on the result of the verifyPhone api call the social user registration var
 
 The verifyPhone api returns an 'SocialAuthResponse' object, the object contains the 'message' variable
 
-Case 1 - In the Case where the message variable is ```new_registration_required``` the user has to be registered to the business by calling the method 'createSocialUser' and the methods 'verifyRegOTP' and 'resendRegOTP' should be used to used to verify the account and resend the otp.
+**Case 1** - In the Case where the message variable is ```new_registration_required``` the user has to be registered to the business by calling the method 'createSocialUser' and the methods 'verifyRegOTP' and 'resendRegOTP' should be used to used to verify the account and resend the otp.
 
 Creating a social user sends an OTP to the user through SMS/Email
 ```kotlin
@@ -103,7 +103,7 @@ If the pin has to be resent to the user the below method can be used. It is reco
 ```kotlin
 socialRegBuilder.resendRegOTP(phone: String): Observable<RegistrationResponse>
 ```
-Case 2 - For cases where the message variable is other than 'new_registration_required' the phone number is already present in the system an the user's phone number needs to be verified using the functions verifySocialOTP and to resend a new OTP the function resendSocialOTP should be used.
+**Case 2** - For cases where the message variable is other than 'new_registration_required' the phone number is already present in the system an the user's phone number needs to be verified using the functions verifySocialOTP and to resend a new OTP the function resendSocialOTP should be used.
 
 ```kotlin
 socialRegBuilder.verifySocialOTP(
@@ -133,13 +133,13 @@ Reset password is a two step process
 1. Make a request to send the reset password token
 2. Verify the token sent via SMS/Email and update the password
 
-Step 1 - The reset password token(code) can be sent to user by calling the method below
+**Step 1** - The reset password token(code) can be sent to user by calling the method below
 
 ```kotlin
 resetPasswordBuilder.getResetPasswordToken(phone: String): Observable<GenericResponse>
 ```
 
-Step 2 - The token from the user and the new password should be sent with the below method. The server requires that the same password should be sent twice so it can be verified.
+**Step 2** - The token from the user and the new password should be sent with the below method. The server requires that the same password should be sent twice so it can be verified.
 
 ```kotlin
 resetPasswordBuilder.resetPassword(phone: String, newPassword: String, confirmPassword: String, token: String): Observable<GenericResponse> 
