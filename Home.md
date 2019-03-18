@@ -36,7 +36,7 @@ The required parameters are
             .setBizId("76230224")
             .setApiUserName("biz_adm_clients_yj1234QzHqYM")
             .setApiKey("5ee66ab0ec691963ebe2e9485ae0fdfe897d8fa8")
-            .setLanguage("en") (Optional - The default language is english)
+            .setLanguage("en") // Optional - The default language is english
             .setApplicationContext(this)
             .setCallback(object : Callback<UserBizInfoResponse> {
                 override fun success(response: UserBizInfoResponse) {
@@ -58,7 +58,7 @@ The required parameters are
           .setBizId("76230224")
           .setApiUserName("biz_adm_clients_yj1234QzHqYM")
           .setApiKey("5ee66ab0ec691963ebe2e9485ae0fdfe897d8fa8")
-          .setLanguage("en") (Optional - The default language is english)
+          .setLanguage("en") // Optional - The default language is english
           .setApplicationContext(context)
           .setCallback(new Callback<UserBizInfoResponse>() {
               @Override
