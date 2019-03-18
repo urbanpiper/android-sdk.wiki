@@ -58,8 +58,8 @@ fun initPayment(
 - store id - Id of the store
 - amount - order total amount
 - redirectUrl = https://urbanpiper.com
-- paytm send ```true`` if paytm is the payment option or send ```null`` 
-- simpl send ```true`` if simpl is the payment option or send ```null`` 
+- paytm send ```true``` if paytm is the payment option or send ```null```
+- simpl send ```true``` if simpl is the payment option or send ```null```
 - If both paytm and simpl are not being used then send both options as null.
 
 If the response is successful, proceed to step 2.
