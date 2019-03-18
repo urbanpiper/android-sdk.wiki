@@ -8,5 +8,5 @@ These images might be used for different visual purposes, such as:
 - showing a promotional popup.
 
 ```kotlin
-fun getBanners(): Observable<BannerResponse>
+getBanners(): Observable<BannerResponse>
 ```
