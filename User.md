@@ -16,6 +16,9 @@ There is no need to use a builder to perform login, the method below can be used
 upClient.login(phone: String, password: String): Observable<AuthSuccessResponse> 
 ```
 
+### Get User
+Add this
+
 ### Sign Up
 
 The RegistrationBuilder can be used for Sign Up.
