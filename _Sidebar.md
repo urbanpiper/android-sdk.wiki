@@ -1,7 +1,7 @@
 * [Getting started](https://github.com/urbanpiper/android-sdk/wiki)
 * [User](https://github.com/urbanpiper/android-sdk/wiki/User)
      - [Phone Auth](https://github.com/urbanpiper/android-sdk/wiki/User#phone-authentication)
-     - [Social Auth](https://github.com/urbanpiper/android-sdk/wiki/AuthenticationUserue)
+     - [Social Auth](https://github.com/urbanpiper/android-sdk/wiki/User#social-registration)
 * [Stores](https://github.com/urbanpiper/android-sdk/wiki/Stores)
 * [Gallery](https://github.com/urbanpiper/android-sdk/wiki/Gallery)
 * [Cart](https://github.com/urbanpiper/android-sdk/wiki/Cart)
