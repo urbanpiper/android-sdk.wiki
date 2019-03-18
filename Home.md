@@ -24,20 +24,12 @@ The required parameters are
 | API username  | API username used internally in the SDK to connect to the backend |
 | API key | API key used internally in the SDK to connect to the backend |
 | Application Context| Application context from the application class |
-| Callback | callback of type Callback<UserBizInfoResponse>   |
-| Language |    |
+| Callback | callback of type UserBizInfoResponse    |
+| Language | This is an optional field. The default language is set the ```en```. Other languages can be configured (eg. ```hi```)    |
 
+#### Example 
 
-- Biz id 
-- API username 
-- API key
-- Application context
-- callback - It returns user info if user is signed in, or it returns an error
-- language (Optional - The default language is english)
-
-Example 
-
-Init SDK in kotlin
+#### Init SDK in kotlin
 
 ```kotlin
  upClient = UPClientBuilder()
@@ -48,18 +40,18 @@ Init SDK in kotlin
             .setApplicationContext(this)
             .setCallback(object : Callback<UserBizInfoResponse> {
                 override fun success(response: UserBizInfoResponse) {
-                    Log.d("callback response", " $response")
+                    Log.d("Myapp", "Success Response " + response.toString())
                 }
 
                 override fun failure(upClientError: UpClientError) {
                     upClientError.getResponseCode()
-                    Log.e("", " Failure response  ${upClientError.getResponseCode()}")
+                    Log.e("Myapp", "Failure response " + upClientError.getResponseCode())
                 }
             })
             .build()
 ```
 
-Init SDK in java
+#### Init SDK in java
 
 ```java 
   UPClient upClient = new UPClientBuilder()
@@ -71,12 +63,12 @@ Init SDK in java
           .setCallback(new Callback<UserBizInfoResponse>() {
               @Override
               public void success(UserBizInfoResponse response) {
-
+                   Log.d("Myapp", "Success Response " + response.toString())
               }
 
               @Override
               public void failure(@NotNull UpClientError upClientError) {
-
+                  Log.e("Myapp", "Failure response " + upClientError.getResponseCode())
               }
           });
 ```
@@ -88,13 +80,9 @@ Each method can be called in two different ways
 
 **Case 1** - The result is returned as a callback which is passed in as a param.
 This method returns an CancellableTask using which the task can be cancelled. 
+```Callback<T>``` is a custom callback class in the SDK that is used to return the result of the network request
 
 Eg: 
-```kotlin
- upclient.getBanners(callback): CancellableTask
-```
-
-Callback is a custom callback class in the SDK
 
 ```kotlin
 upClient.getBanners(object: Callback<BannerResponse>{
@@ -108,7 +96,7 @@ upClient.getBanners(object: Callback<BannerResponse>{
 })  
 ```
 
-2. This method returns an RXJava observable through which the result of the network response can be observed.
+**Case 2** - This method returns an RXJava observable through which the result of the network response can be observed.
 
 Eg: 
 ```kotlin
