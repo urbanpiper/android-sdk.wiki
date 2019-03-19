@@ -6,6 +6,10 @@ Welcome to the urban piper android-sdk wiki!
 
 The Urban piper android SDK is written in Kotlin and it is fully interoperable in java.
 
+### How it works
+
+This is 
+
 ### Add the dependency
 
 This will be written later, as we have not hosted the project anywhere
