@@ -8,7 +8,7 @@ The Urban piper android SDK is written in Kotlin and it is fully interoperable i
 
 ### How it works
 
-This is 
+The urban piper SDK is built so that third party developers can build native android applications with the urbanpiper platform
 
 ### Add the dependency
 
