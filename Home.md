@@ -34,7 +34,7 @@ The required parameters are
 ```kotlin
  upClient = UPClientBuilder()
             .setBizId("76230224")
-            .setApiUserName("biz_adm_clients_yj1234QzHqYM")
+            .setApiUsername("biz_adm_clients_yj1234QzHqYM")
             .setApiKey("5ee66ab0ec691963ebe2e9485ae0fdfe897d8fa8")
             .setLanguage("en") // Optional - The default language is english
             .setApplicationContext(this)
@@ -56,7 +56,7 @@ The required parameters are
 ```java 
   UPClient upClient = new UPClientBuilder()
           .setBizId("76230224")
-          .setApiUserName("biz_adm_clients_yj1234QzHqYM")
+          .setApiUsername("biz_adm_clients_yj1234QzHqYM")
           .setApiKey("5ee66ab0ec691963ebe2e9485ae0fdfe897d8fa8")
           .setLanguage("en") // Optional - The default language is english
           .setApplicationContext(context)
