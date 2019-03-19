@@ -8,7 +8,7 @@ The Urban piper android SDK is written in Kotlin and it is fully interoperable i
 
 ### How it works
 
-The urban piper SDK is built so that third party developers can build native android applications with the urbanpiper platform
+The urban piper SDK is built so that third party developers can build native android applications for online ordering with the urbanpiper platform.
 
 ### Add the dependency
 
@@ -20,15 +20,17 @@ The SDK should be initialised inside the extended application class.
 
 The ```UPClientBuilder``` must be used to create an object of the type ```UPClient```
 
-The required parameters are
+The required parameters are,
+
+```bizId```, `ApiUsername`, `Apikey` can be obtained by contacting the technical team at support@urbanpiper.com
 
 | Params  | Description |
 | ------------- | ------------- |
-| Biz id | Business id of the merchant for whom the app is being built |
-| API username  | API username used internally in the SDK to connect to the backend |
-| API key | API key used internally in the SDK to connect to the backend |
-| Application Context| Application context from the application class |
-| Callback | callback of type UserBizInfoResponse    |
+| BizId | Business id of the merchant for whom the app is being built |
+| ApiUsername  | API username used internally in the SDK to connect to the backend |
+| ApiKey | API key used internally in the SDK to connect to the backend |
+| ApplicationContext| Application context from the application class |
+| Callback | callback of type UserBizInfoResponse. If the user is logged in it returns a user info, otherwise it returns an error.    |
 | Language | This is an optional field. The default language is set the ```en```. Other languages can be configured (eg. ```hi```)    |
 
 #### Example 
@@ -36,12 +38,12 @@ The required parameters are
 #### Init SDK in kotlin
 
 ```kotlin
- upClient = UPClientBuilder()
+ val upClient = UPClientBuilder()
             .setBizId("76230224")
             .setApiUsername("biz_adm_clients_yj1234QzHqYM")
             .setApiKey("5ee66ab0ec691963ebe2e9485ae0fdfe897d8fa8")
             .setLanguage("en") // Optional - The default language is english
-            .setApplicationContext(this)
+            .setApplicationContext(context)
             .setCallback(object : Callback<UserBizInfoResponse> {
                 override fun success(response: UserBizInfoResponse) {
                     Log.d("Myapp", "Success Response " + response.toString())
@@ -76,15 +78,21 @@ The required parameters are
               }
           });
 ```
+
+_**From here on all examples will be written in kotlin with its RXJava implementation.**_
+
 ### Usage
 
 All the methods are available through ```UPClient``` object after init.
 
-Each method can be called in two different ways
+Each method can be called in two different ways,
 
-**Case 1** - The result is returned as a callback which is passed in as a param.
-This method returns an CancellableTask using which the task can be cancelled. 
-```Callback<T>``` is a custom callback class in the SDK that is used to return the result of the network request
+**1** - The result is returned as a callback which is passed in as a param.
+This method returns an CancellableTask using which the task can be cancelled by calling ```cancellableTask.cancel()```. 
+
+```Callback<T>``` is a custom callback class in the SDK that is used to return the result of the network request.
+
+```UPClientError``` is a custom class that returns the errors, if the network request failed.
 
 Eg: 
 
@@ -100,36 +108,9 @@ upClient.getBanners(object: Callback<BannerResponse>) {
 })  
 ```
 
-**Case 2** - This method returns an RXJava observable through which the result of the network response can be observed.
+**2** - This method returns an RXJava observable through which the result of the network response can be observed.
 
 Eg: 
 ```kotlin
 upclient.getBanners(): Observable<BannerResponse>
 ```
-
-_**From here on all examples will be written in kotlin with its RXJava implementation.**_
-
-### User
-
-Once the SDK is initialized and if the user is logged in the user info can be accessed by using the method
-
-```kotlin
-upclient.getUser()
-```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
