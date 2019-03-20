@@ -29,7 +29,7 @@ This method adds the discount from the coupon, pre-processes the contents of the
 
 ```kotlin
 checkoutBuilder.validateCoupon(couponCode: String, body: ValidateCouponBody)
-:Observable<OrderValidateCouponResponse> {
+:Observable<OrderValidateCouponResponse> 
 ```
 
 There are multiple payment modes for checkout
@@ -52,7 +52,7 @@ Step 1 - To start a payment call the initPayment method
 ```kotlin
 fun initPayment(
         storeId: Int, amount: Int, redirectUrl: String, paytm: String?, simpl: String?
-    ): Observable<PaymentInitResponse> {
+    ): Observable<PaymentInitResponse> 
 ```
 **params**
 - store id - Id of the store
