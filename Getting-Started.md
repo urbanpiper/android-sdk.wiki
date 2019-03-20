@@ -114,3 +114,4 @@ Eg:
 ```kotlin
 upclient.getBanners(): Observable<BannerResponse>
 ```
+
