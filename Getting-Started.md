@@ -87,7 +87,7 @@ All the methods are available through ```UPClient``` object after init.
 
 Each method can be called in two different ways,
 
-**1** - The result is returned as a callback which is passed in as a param.
+**Case 1** - The result is returned as a callback which is passed in as a param.
 This method returns an CancellableTask using which the task can be cancelled by calling ```cancellableTask.cancel()```. 
 
 ```Callback<T>``` is a custom callback class in the SDK that is used to return the result of the network request.
@@ -108,7 +108,7 @@ upClient.getBanners(object: Callback<BannerResponse>) {
 })  
 ```
 
-**2** - This method returns an RXJava observable through which the result of the network response can be observed.
+**Case 2** - This method returns an RXJava observable through which the result of the network response can be observed.
 
 Eg: 
 ```kotlin
