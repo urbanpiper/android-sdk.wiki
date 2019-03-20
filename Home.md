@@ -22,8 +22,6 @@ The ```UPClientBuilder``` must be used to create an object of the type ```UPClie
 
 The required parameters are,
 
-```bizId```, `ApiUsername`, `Apikey` can be obtained by contacting the technical team at support@urbanpiper.com
-
 | Params  | Description |
 | ------------- | ------------- |
 | BizId | Business id of the merchant for whom the app is being built |
@@ -32,6 +30,8 @@ The required parameters are,
 | ApplicationContext| Application context from the application class |
 | Callback | callback of type UserBizInfoResponse. If the user is logged in it returns a user info, otherwise it returns an error.    |
 | Language | This is an optional field. The default language is set the ```en```. Other languages can be configured (eg. ```hi```)    |
+
+```bizId```, `ApiUsername`, `Apikey` can be obtained by contacting the technical team at support@urbanpiper.com
 
 #### Example 
 
@@ -79,7 +79,7 @@ The required parameters are,
           });
 ```
 
-_**From here on all examples will be written in kotlin with its RXJava implementation.**_
+#### Note - _**From here on all examples will be written in kotlin with its RXJava implementation.**_
 
 ### Usage
 
@@ -91,6 +91,7 @@ Each method can be called in two different ways,
 This method returns an CancellableTask using which the task can be cancelled by calling ```cancellableTask.cancel()```. 
 
 ```Callback<T>``` is a custom callback class in the SDK that is used to return the result of the network request.
+`T` is the response type
 
 ```UPClientError``` is a custom class that returns the errors, if the network request failed.
 
@@ -112,6 +113,6 @@ upClient.getBanners(object: Callback<BannerResponse>) {
 
 Eg: 
 ```kotlin
-upclient.getBanners(): Observable<BannerResponse>
+fun upclient.getBanners(): Observable<BannerResponse>
 ```
 
