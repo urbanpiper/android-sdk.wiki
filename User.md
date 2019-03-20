@@ -1,55 +1,94 @@
 # User
 
-To make authentication easier builders are provided, ```RegistrationBuilder``` for phone authentication
-, ```SocialRegBuilder``` for social authentication and ```ResetPasswordBuilder``` to reset password
-
 There are two types of authentication
-- Phone Authentication 
-- Social Authentication
+
+1. Phone Authentication
+2. Social Authentication
  
 ## Phone Authentication
 
 ### Login
-There is no need to use a builder to perform login, the method below can be used
+
+To login the user, use the method below,
+
+**Params**
+
+| Params | Description |
+|--------| ----- |
+| phone | Phone number of the user|
+| password | Password of the user |
+
 
 ```kotlin
 upClient.login(phone: String, password: String): Observable<AuthSuccessResponse> 
 ```
 
 ### Get User
-Add this
+If the user is logged in, the user details can be retrieved from the SDK by calling the method. Note - This will return null if the user is logged out.
+
+``` upClient.getUser()```
 
 ### Sign Up
 
-The RegistrationBuilder can be used for Sign Up.
+Signing up a new user is a two step process,
 
-The RegistrationBuilder is available through the upClient object after init by calling the method.
-It returns an instance of the RegistrationBuilder.
+1. Create a new user 
+2. Verify OTP
+
+To make the process of sign up easier, a registration builder is provided with the SDK.
+
+The registration builder can be retrieved from the SDK using the method below,
 
 ```kotlin
 upClient.getRegistrationBuilder()
 ```
 
-Sign up is a multi step process
-
-1. Create a new user 
-2. Verify OTP
-
 The methods below can be accessed from the RegistrationBuilder
 
-**Step 1** - A new user can be created by calling the method below, it creates a new user and it automatically sends an OTP for verification via SMS/EMAIL. 
+**Step 1** 
+
+A new user can be created by calling the method `createUser(...)` from the `RegistrationBuilder`. It automatically sends an OTP for verification via SMS/EMAIL.
+
+**Params**
+
+| Params | Description |
+|--------| ----- |
+| phone | Phone number of the user |
+| email | Email of the user |
+| password | password set by the user |
+| name | name of the user |
 
 ```kotlin
 regBuilder.createUser(phone: String, email: String, password: String, name: String): Observable<RegistrationResponse> 
 ``` 
 
-**Step 2** - The OTP must be sent back to the UP server to validate the user.
+**Step 2** 
+
+The user must be validated by sending the OTP using the `verifyOTP(...)` method in the `RegistrationBuilder`. 
+
+**Params**
+
+| Params | Description |
+|--------| ----- |
+| phone | Phone number of the user |
+| name | name of the user |
+| otp | OTP received by the user |
 
 ```kotlin
-regBuilder.verifyOTP(phone: String, name: String, pin: String): Observable<RegistrationResponse>
+regBuilder.verifyOTP(phone: String, name: String, otp: String): Observable<RegistrationResponse>
 ```
 
-If the user does not receive the OTP for some reason, the OTP can be sent to the user again. Keep in mind you should wait at least 60 seconds before attempting to resend the OTP.
+**Resend OTP** 
+
+If the user does not receive the OTP for some reason, the OTP can be resent to the user. 
+NOTE - Please wait at least 60 seconds before attempting to resend the OTP.
+
+**Params**
+
+| Params | Description |
+|--------| ----- |
+| phone | Phone number of the user |
+
 
 ```kotlin
 regBuilder.resendOTP(phone: String): Observable<RegistrationResponse>
@@ -57,17 +96,31 @@ regBuilder.resendOTP(phone: String): Observable<RegistrationResponse>
 
 ## Social Authentication
 
-The developer key's for Facebook and Google must be configured separately and it is out of scope of this doc.
+The Facebook APP ID and Google OAuth Client Id must be configured separately and it is out of scope of this doc.
+
+
+### Social Login
+
+Social login can be performed 
 
 The SocialRegBuilder can be used to preform social login 
 
 The SocialRegBuilder is available through the upClient object after init by calling the method.
 It returns an instance of the SocialRegBuilder
+
+
+
 ```kotlin
 upClient.getSocialRegBuilder()
 ```
 
 If the user has already finished signed up before, This method can be used for login
+
+| Params | Description |
+|--------| ----- |
+| email  | Email of the user |
+| provider | auth providers (Eg. Google or Fb) |
+| accessToken | Token from the auth providers (Eg. Google or Facebook |
 
 ```kotlin
 socialRegBuilder.socialLogin(email: String, provider: String, accessToken: String): Observable<SocialAuthResponse> 
