@@ -101,32 +101,30 @@ The Facebook APP ID and Google OAuth Client Id must be configured separately and
 
 ### Social Login
 
-Social login can be performed 
-
-The SocialRegBuilder can be used to preform social login 
-
-The SocialRegBuilder is available through the upClient object after init by calling the method.
-It returns an instance of the SocialRegBuilder
+After successful login with external authentication platform like facebook or google. Login should be verified by calling the method below,
 
 
+| Params | Description |
+|--------| ----- |
+| email  | Email of the user |
+| provider | which auth provider was used (Eg. Google or Facebook) |
+| accessToken | Token from the auth provider |
+
+```kotlin
+upClient.socialLogin(email: String, provider: String, accessToken: String): Observable<SocialAuthResponse> 
+```
+
+### Social Registration
+
+
+To make the process of sign up easier, a ```SocialRegBuilder``` is provided with the SDK.
+
+The registration builder can be retrieved from the SDK using the method below,
 
 ```kotlin
 upClient.getSocialRegBuilder()
 ```
 
-If the user has already finished signed up before, This method can be used for login
-
-| Params | Description |
-|--------| ----- |
-| email  | Email of the user |
-| provider | auth providers (Eg. Google or Fb) |
-| accessToken | Token from the auth providers (Eg. Google or Facebook |
-
-```kotlin
-socialRegBuilder.socialLogin(email: String, provider: String, accessToken: String): Observable<SocialAuthResponse> 
-```
-
-### Social Registration
 Social registration can be performed using social reg builder.
 Registering a social user starts with a call to verifyPhone number.
 
@@ -174,31 +172,43 @@ socialRegBuilder.resendSocialOtp(
 ): Observable<SocialAuthResponse>
 ```
 ## Reset Password
-The ResetPasswordBuilder can be used to reset password
 
-The ResetPasswordBuilder is available through the upClient object after init by calling the method.
-It returns an instance of the ResetPasswordBuilder.
+The password may need to be reset because the user has forgotten the password. 
+
+To make the process of resetting the password easier, a ```ResetPasswordBuilder``` is provided with the SDK.
+
+The ```ResetPasswordBuilder``` can be retrieved from the SDK using the method below,
 
 ```kotlin
 upClient.getResetPasswordBuilder()
 ```
 
-Password may need to be reset because the user has forgotten the password
-
 Reset password is a two step process
-1. Make a request to send the reset password token
-2. Verify the token sent via SMS/Email and update the password
 
-**Step 1** - The reset password token(code) can be sent to user by calling the method below
+1. Send the password reset OTP to the user via SMS/ Email.
+2. Verify the token sent via SMS/ Email and update the password.
+
+**Step 1** - The reset password OTP is sent to user by calling the method below,
+
+| Params | Description |
+|--------| ----- |
+| phone  | Phone number of the user |
 
 ```kotlin
-resetPasswordBuilder.getResetPasswordToken(phone: String): Observable<GenericResponse>
+resetPasswordBuilder.sendResetPasswordOTP(phone: String): Observable<GenericResponse> 
 ```
 
-**Step 2** - The token from the user and the new password should be sent with the below method. The server requires that the same password should be sent twice so it can be verified.
+**Step 2** - The password can be reset with the method below,
+
+| Params | Description |
+| -------- | ----- |
+| phone | The phone number of the user |  
+| newPassword | New password set by the user  |
+| confirmPassword | This should be the same as the new password, for server side verification |
+| OTP | The otp sent to the user | 
 
 ```kotlin
-resetPasswordBuilder.resetPassword(phone: String, newPassword: String, confirmPassword: String, token: String): Observable<GenericResponse> 
+resetPasswordBuilder.resetPassword(phone: String, newPassword: String,confirmPassword: String, otp: String):Observable<GenericResponse>
 ```
 
 
