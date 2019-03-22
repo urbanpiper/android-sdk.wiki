@@ -1,4 +1,4 @@
-* [Introduction](https://github.com/urbanpiper/android-sdk/wiki/Introduction)
+* [Introduction](https://github.com/urbanpiper/android-sdk/wiki)
 * [How Urbanpiper SDK Works](https://github.com/urbanpiper/android-sdk/wiki/How-the-Urban-Piper-SDK-works)
 * [Installation & Initialization](https://github.com/urbanpiper/android-sdk/wiki/Installation-and-Initialization)
 * [Usage](https://github.com/urbanpiper/android-sdk/wiki/Usage)
