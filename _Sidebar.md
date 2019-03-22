@@ -6,7 +6,7 @@
   * [Login an existing User](https://github.com/urbanpiper/android-sdk/wiki/Login-an-existing-User)
   * [Reset password for an existing User](https://github.com/urbanpiper/android-sdk/wiki/Reset-Password-for-an-exisiting-user)
   * [Registering a new User](https://github.com/urbanpiper/android-sdk/wiki/Registering-a-new-user)
-  * [Retrieving the user data for a logged-in user]()
+  * [Retrieving the user data for a logged-in user](https://github.com/urbanpiper/android-sdk/wiki/Retrieving-the-user-data)
 * [Usecases](https://github.com/urbanpiper/android-sdk/wiki/Use-cases)
   * [How to get a store](https://github.com/urbanpiper/android-sdk/wiki/how-to-get-a-store)
   * [How to get the catalog](https://github.com/urbanpiper/android-sdk/wiki/how-to-get-the-catalogue)
