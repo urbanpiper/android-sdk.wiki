@@ -1,1 +1,1 @@
-# Retrieving the user data for a logged-in user
+## Retrieving the user data for a logged-in user
