@@ -69,6 +69,6 @@ The required parameters are,
           });
 ```
 
-_**From here on all examples will be written in kotlin with its RXJava implementation.**_
+
 
 
