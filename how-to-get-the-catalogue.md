@@ -14,4 +14,10 @@ The generic catalogue can be retrieved by passing an `null` reference in the par
 
 ## Categories
 
+Retrieving the categories that are configured in the UrbanPiper system.
+
+
+```kotlin
+upClient.getCategories(locationId: Int)
+```
 
