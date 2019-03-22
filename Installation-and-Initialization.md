@@ -87,47 +87,38 @@ Eg in kotlin:
 
 
 ```kotlin
-val cancellableTask = MyApp().getBanners(object: Callback<BannerResponse> {
-
+ val cancellableTask = upClient.getBanners(object : Callback<BannerResponse>{
             override fun success(response: BannerResponse) {
-                val banners: BannerResponse = response
 
-                if (!banners.images.isNullOrEmpty()) {
-                    for (i in 0 until banners.images.size) {
-                        Log.d("Success ", "Banner Name ${banners.images[0].image}")
-                        text.text = "Banner Name ${banners.images[0].image}"
-                    }
-                }
             }
 
             override fun failure(upClientError: UpClientError) {
-                upClientError.getErrorType()
+
             }
         })
 
-// This method can be called to cancel the network request
-cancellableTask.cancel()
+        // Note - This method can be called to cancel the network request
+        cancellableTask.cancel()
 ```
 
 Eg in java 
 
 ```java
 CancellableTask cancellableTask = ((MyApp) getApplication())
-         .getBanners(new Callback<BannerResponse>() {
-               @Override
-               public void success(BannerResponse response) {
+          .getBanners(new Callback<BannerResponse>() {
+                @Override
+                public void success(BannerResponse response) {
 
-               }
+                }
 
-               @Override
-               public void failure(@NotNull UpClientError upClientError) {
+                @Override
+                public void failure(@NotNull UpClientError upClientError) {
 
-                    }
-               });
+                }
+           });
 
-// This method can be called to cancel the network request
+// This method cancels the network request
 cancellableTask.cancel();
-
 ```
 
 **Case 2**
@@ -137,17 +128,26 @@ This result is returned as an RXJava observable through which the result of the 
 Eg in kotlin: 
 
 ```kotlin
-val compositeDisposable: CompositeDisposable = CompositeDisposable()
-        
-compositeDisposable.add(
-      MyApp().getBanners()
-             .observeOn(AndroidSchedulers.mainThread())
-             .subscribeOn(Schedulers.io())
-             .subscribe({ success ->
+upClient.getBanners()
+       .observeOn(AndroidSchedulers.mainThread())
+       .subscribeOn(Schedulers.io())
+       .subscribe(object: Observer<BannerResponse> {
+           override fun onComplete() {
 
-             }, { error ->
+           }
 
-             })
+           override fun onSubscribe(d: Disposable) {
+
+           }
+
+           override fun onNext(t: BannerResponse) {
+
+           }
+
+           override fun onError(e: Throwable) {
+
+           }
+        })
 )
 ```
 
@@ -155,31 +155,32 @@ Eg in java:
 
 
 ```java
-Observable<BannerResponse> observable = ((MyApp) getApplication()).getBanners();
+Observable<BannerResponse> observable = upClient.getBanners();
 
 observable.observeOn(AndroidSchedulers.mainThread())
           .subscribeOn(Schedulers.io())
           .subscribe(new Observer<BannerResponse>() {
-              @Override
-              public void onSubscribe(Disposable d) {
+          @Override
+          public void onSubscribe(Disposable d) {
 
-              }
+          }
 
-              @Override
-              public void onNext(BannerResponse bannerResponse) {
+          @Override
+          public void onNext(BannerResponse bannerResponse) {
 
-              }
+          }
 
-              @Override
-              public void onError(Throwable e) {
+          @Override
+          public void onError(Throwable e) {
 
-              }
+          }
 
-              @Override
-              public void onComplete() {
+          @Override
+          public void onComplete() {
 
-               }
-           });
+          }
+       });
+
 
 ```
 
