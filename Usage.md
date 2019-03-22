@@ -26,8 +26,8 @@ Eg in kotlin:
             }
         })
 
-        // Note - This method can be called to cancel the network request
-        cancellableTask.cancel()
+// Note - This method can be called to cancel the network request
+cancellableTask.cancel()
 ```
 
 Eg in java 
