@@ -111,4 +111,4 @@ observable.observeOn(AndroidSchedulers.mainThread())
        });
 ```
 
-_**NOTE - From here on all examples will be written in kotlin with its RXJava implementation.**_
+_**NOTE - Going forward in this doc, all examples will be written in kotlin with its RXJava implementation.**_
