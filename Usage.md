@@ -77,7 +77,6 @@ upClient.getBanners()
 
            }
         })
-)
 ```
 
 Eg in java:
