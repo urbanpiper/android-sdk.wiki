@@ -1,6 +1,7 @@
 * [Introduction](https://github.com/urbanpiper/android-sdk/wiki/Introduction)
 * [How Urbanpiper SDK Works](https://github.com/urbanpiper/android-sdk/wiki/How-the-Urban-Piper-SDK-works)
 * [Installation & Initialization](https://github.com/urbanpiper/android-sdk/wiki/Installation-and-Initialization)
+* [Usage](https://github.com/urbanpiper/android-sdk/wiki/Usage)
 * [Users & Authentication](https://github.com/urbanpiper/android-sdk/wiki/User)
   * [Login an existing User](https://github.com/urbanpiper/android-sdk/wiki/Login-an-existing-User)
   * [Reset password for an existing User](https://github.com/urbanpiper/android-sdk/wiki/Reset-Password-for-an-exisiting-user)
