@@ -23,7 +23,7 @@ getCategories(locationId: Int): Observable<CategoriesResponse>
 
 ### Get Category Items
 
-This endpoint returns the list of active items belonging to a particular category.
+This endpoint returns the list of active items belonging to a particular category that are configured in the Urban Piper system.
 
 ```kotlin
 getCategoryItems(categoryId: Int, locationId: String, offset: Int, limit: Int): Observable<CategoryItemResponse>
@@ -31,7 +31,7 @@ getCategoryItems(categoryId: Int, locationId: String, offset: Int, limit: Int): 
 
 ### Get filter and sort options
 
-This endpoint handles requests to get available filter and sort options for a category.
+UrbanPiper SDK supports filter and sort on each category, the supported filter and sort options for a given category can be retrieved from the UrbanPiper system using the method below,
 
 ```kotlin
 getFilterAndSortOptions(categoryId: Int ) : Observable<FilterAndSortOptionsResponse>
