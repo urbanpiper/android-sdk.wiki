@@ -12,12 +12,28 @@ The generic catalogue can be retrieved by passing `-1` in the param `locationId`
 > <br>
 > The generic catalogue should only be displayed when there are no stores near by to the user or if the app does not have the users location due location services being disabled or because of failure in retrieving the users location.
 
-## Categories
+### Get Categories
 
 Retrieving the categories that are configured in the UrbanPiper system.
-
+This method returns the list of active categories and items of items from which an order can be placed.
 
 ```kotlin
-upClient.getCategories(locationId: Int)
+getCategories(locationId: Int): Observable<CategoriesResponse>
+```
+
+### Get Category Items
+
+This endpoint returns the list of active items belonging to a particular category.
+
+```kotlin
+getCategoryItems(categoryId: Int, locationId: String, offset: Int, limit: Int): Observable<CategoryItemResponse>
+```
+
+### Get filter and sort options
+
+This endpoint handles requests to get available filter and sort options for a category.
+
+```kotlin
+getFilterAndSortOptions(categoryId: Int ) : Observable<FilterAndSortOptionsResponse>
 ```
 
