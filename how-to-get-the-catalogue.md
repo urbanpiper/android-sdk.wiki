@@ -6,7 +6,7 @@ The store catalogue is unique to each store as the data such as categories, item
 
 To retrieve the store catalogue, the [nearest store](https://github.com/urbanpiper/android-sdk/wiki/how-to-get-a-store) should be found. This method returns a `StoreResponse` which has a `Store` object as a field. This store object contains the field `Store.bizLocationId` which should be passed in the param `locationId` of the catalogue methods.
 
-The generic catalogue can be retrieved by passing an `null` reference in the param `locationId` of the catalogue methods. 
+The generic catalogue can be retrieved by passing `-1` in the param `locationId` of the catalogue methods. 
 
 > Note: A generic catalogue item should not be added to the cart.<br>
 > <br>
