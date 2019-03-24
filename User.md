@@ -31,7 +31,9 @@ upClient.login(phone: String, password: String): Observable<AuthSuccessResponse>
 ```
 
 ### Get User
-If the user is logged in, the user details can be retrieved from the SDK by calling the method. Note - This will return null if the user is logged out.
+If the user is logged in, the user details can be retrieved from the SDK by calling the method.
+
+Note - This will return null if the user is logged out.
 
 ``` upClient.getUser()```
 
@@ -215,7 +217,7 @@ resetPasswordBuilder.sendResetPasswordOTP(phone: String): Observable<GenericResp
 | OTP | The otp sent to the user | 
 
 ```kotlin
-resetPasswordBuilder.resetPassword(phone: String, newPassword: String,confirmPassword: String, otp: String):Observable<GenericResponse>
+resetPasswordBuilder.resetPassword(phone: String, newPassword: String, confirmPassword: String, otp: String):Observable<GenericResponse>
 ```
 
 
