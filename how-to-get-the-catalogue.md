@@ -1,21 +1,26 @@
 ## How to get the Catalogue
 
-The UrbanPiper system has two types of catalogues a generic catalogue and a store catalogue for each store.
+A catalogue is the collection of items in a systematic order. In UrbanPiper system, the catalogue can have: - categories - items (with options & nested options).
 
-The store catalogue is unique to each store as the data such as categories, items, item prices, item stock etc. vary on a store by store basis.
+Also, it is also possible to: - filter items - search items
 
-To retrieve the store catalogue, the [nearest store](https://github.com/urbanpiper/android-sdk/wiki/how-to-get-a-store) should be found. This method returns a `StoreResponse` which has a `Store` object as a field. This store object contains the field `Store.bizLocationId` which should be passed in the param `locationId` of the catalogue methods.
+## A small caveat
+1. **Store-specific catalogue** <br>
+In UrbanPiper system, catalogue can vary at the store level. Which means, each store can have its own catalogue (these variations can be as small as stock-availability/pricing/charges or they can be as vast as the whole catalogue). <br>
+Therefore, it is critical that before the ordering cycle starts— user get the catalogue of a store that is associated to the location they are looking the order to be delivered. (Check [this](https://github.com/urbanpiper/android-sdk/wiki/how-to-get-a-store) for associating the nearest store) <br><br>
+Please note that in this case— while calling the catalogue methods `locationId` (`Store.bizLocationId`) has to be passed in as a param `locationId`.
 
-The generic catalogue can be retrieved by passing `-1` in the param `locationId` of the catalogue methods. 
-
-> Note: A generic catalogue item should not be added to the cart.<br>
-> <br>
-> The generic catalogue should only be displayed when there are no stores near by to the user or if the app does not have the users location due location services being disabled or because of failure in retrieving the users location.
+2. **Generic catalogue** <br> 
+As it can be interpreted from the above point that user needs to be associated to a store for starting the order. For that, the user needs to either enter a location/ the app has to pick up his location, and then this location needs to be associated to a store. However, for user-experience sake one might not want to have location selection as a blocker experience. That's why generic catalogue exist. <br> <br>
+This is a catalogue that can be show to the user who hasn't selected the delivery location. It is important to note that, items can't be added to the cart from this catalogue (user needs to enter first enter the location to be able to do that). <br><br>
+Please note that in this case— while calling the catalogue methods `-1` has to be passed in as a param `locationId`. 
 
 ### Get Categories
+Catalogue starts with Categories. Inside a catalogue, there can be one of more categories. Each category will be a collection of items. 
 
-Retrieving the categories that are configured in the UrbanPiper system.
-This method returns the list of active categories and items of items from which an order can be placed.
+> Note: UrbanPiper system also supports sub-categories, for understanding how sub-categories are handled refer this
+
+Here is how category method can be called:
 
 **Params**
 
@@ -29,7 +34,7 @@ getCategories(locationId: Int): Observable<CategoriesResponse>
 
 ### Get Category Items
 
-This endpoint returns the list of active items belonging to a particular category that are configured in the Urban Piper system.
+Items are the products in the catalogue that can be ordered. These items can be fetched for any category by passing the category reference (`ItemCategory.id`) & the location Id (`locationId`).
 
 **Params**
 
@@ -52,7 +57,7 @@ UrbanPiper SDK supports filter and sort on each category, the supported filter a
 
 | Params | Description |
 |--------| ----- | 
-| categoryId  | The `Category.id` for which the filter and sort options are to be reterived |
+| categoryId  | The `Category.id` for which the filter and sort options are to be retrieved |
 
 ```kotlin
 getFilterAndSortOptions(categoryId: Int ) : Observable<FilterAndSortOptionsResponse>
