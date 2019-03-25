@@ -22,9 +22,11 @@ upClient.login(phone: String, password: String): Observable<AuthSuccessResponse>
 
 Urban piper system currently supports social login via - Facebook and google
 
-The setup for social login providers are out of scope of this document,
+The setup for social login providers are out of scope of this document, but here are some links that might be useful,
+- https://developers.google.com/identity/sign-in/android/start-integrating
+- https://developers.facebook.com/docs/facebook-login/android/
 
-After successful login with social auth provider like Facebook or google. Login should be verified by calling the method below,
+After successful login with social auth provider with either Facebook or google. Login should be verified by calling the method below,
 
 **Params**
 
