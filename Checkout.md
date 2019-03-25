@@ -11,109 +11,128 @@ Two important pointers:
 - When a previous state is changed, then all the states following that become invalid. For example, if the user is at `Initiate Payment` state, but the user changes the cart — then the cart has to be validated again and all the following states (`Validate Coupon` & `Initiate Payment`) are invalid. 
 - If the current state is changed, then that state itself needs to be updated. For example, if the user changes the coupon and applies a new coupon — then `Validate Coupon` state needs to be refreshed. 
 
+# Checkout States
 
-
-
-## Checkout
-
-The CheckoutBuilder can be used for checkout.
-
-The CheckoutBuilder is available through the upClient object after init by calling the method. It returns an instance of the CheckoutBuilder.
+As explained in the introduction of Checkout Workflow, UrbanPiper SDK provides `CheckoutBuilder` to facilitate state management and checkout workflow. Here is how you can get an instance of `CheckoutBuilder`:
 
 ```kotlin
 upClient.getCheckOutBuilder()
 ```
+Now that you have the instance of `CheckoutBuilder` let's get into the details of each state: 
 
-Checkout is a multi step process
-- Validate Cart
-- Validate Coupon
-- Init Payment
-- Place Order
-- Verify Payment
+### Validating cart
 
-#### Validate cart
-Validate cart should be called every time the cart changes, if user is in the cart page.
-This method pre-processes the contents of the cart to return the computational details for the order, like the charges, taxes, total, etc. We strongly recommend client applications not to perform these complex computations at their end, since there are many variables that can affect the computations—not all of which are available with the client application at any time.
+Once the user finalizes the cart, the checkout workflow starts by validating the cart. This state validates that the items selected in the cart are available at the associated store. 
+
+* If it is successful, it'll return: supported payment options, taxes, charges, etc. 
+* Else, it'll return the relevant error 
+
+Here is how this method can be called:
+
+**Params**
+
+| Params | Description |
+|--------| ----- |
+| Order | Pass in the order object after creating it |
 
 ```kotlin
 checkoutBuilder.validateCart(order: Order): Observable<ValidateCartResponse>
 ```
 
-#### Validate Coupon
-ValidateCoupon should be called when a coupon is added by the user, if user is in the cart page. If user has applied a coupon this method should be called every time the cart changes.
-This method adds the discount from the coupon, pre-processes the contents of the cart to return the computational details for the order, like the charges, taxes, total, discount, etc. 
+> Note: Each time the cart is changed, this method needs to be called again to update the state
+
+### Validating coupon
+
+After the cart is validated, in the previous state, Users can apply a coupon (if they have one). Since an applied coupon can change the order total and other data received from Validate Cart state— client needs to move the user to Validate Coupon state. 
+
+* If it is successful, it'll return coupon discount, order total, taxes & charges
+* Else, it'll return the relevant error
+
+Here is how this method can be called:
+
+**Params**
+
+| Params | Description |
+|--------| ----- |
+| couponCode | The coupon code to be applied. |
+| ValidateCouponBody | Pass in the `ValidateCouponBody` object after creating it |
 
 ```kotlin
 checkoutBuilder.validateCoupon(couponCode: String, body: ValidateCouponBody)
 :Observable<OrderValidateCouponResponse> 
 ```
 
-There are multiple payment modes for checkout
-- Cash On Delivery
-- Payment Gateway (Eg. razorpay)
-- Payment through webview (Eg. Paytm)
+> Note: Each time the coupon is changed, this method needs to be called again to update the state
 
-#### Cash On Delivery
+### Initiate payment
 
-The order can be placed directly as there is not need for payment. 
+Initiating the payment initiates the online payment. It also creates a provisional order in the UrbanPiper system. 
 
-```kotlin
-checkoutBuilder.placeOrder(body: Order): Observable<OrderSaveResponse>
-```
+Users are moved to this state, only if they chose an online payment option. 
 
-#### Payment gateway/ Payment through webview
+Here is how this method can be called:
 
-Step 1 - To start a payment call the initPayment method
+| Params | Description |
+|--------| ----- |
+| storeId | Pass the Store.bizLocationId of the nearest store |
+| amount | The total amount to be paid by the user for the transaction |
+| redirectUrl | redirect url - https://urbanpiper.com  |
+| paytm | pass `true` if paytm is the payment option or send `null`
+| simpl | send `true` if simpl is the payment option or send `null`
+
+If both paytm and simpl are not being used, send both options as null.
 
 ```kotlin
 fun initPayment(
         storeId: Int, amount: Int, redirectUrl: String, paytm: String?, simpl: String?
     ): Observable<PaymentInitResponse> 
 ```
-**params**
-- store id - Id of the store
-- amount - order total amount
-- redirectUrl = https://urbanpiper.com
-- paytm send ```true``` if paytm is the payment option or send ```null```
-- simpl send ```true``` if simpl is the payment option or send ```null```
-- If both paytm and simpl are not being used then send both options as null.
 
-If the response is successful, proceed to step 2.
+> Note: Each time the payment option is changed, this method needs to be called again to update the state
 
-**Step 2** - Create a provisional order. A provisional order is an order in which, the order object has 
-```order.state = "awating_payment"```
+### Place order
+
+This state is the final state for placing an order in the UrbanPiper system. However, if the user used an online payment option, payment validation needs to be done. 
+
+| Params | Description |
+|--------| ----- |
+| Order | Pass in the order object after creating it |
 
 ```kotlin
 checkoutBuilder.placeOrder(body: Order): Observable<OrderSaveResponse>
 ```
 
-If the provisional order was placed successfully, proceed to step 3
+### Verify payment
 
-**Step 3** - Make payment through the 3rd party payment provider. If the payment was made using a webview with the url provided by the init response, using a redirection flow. The payment is finished. and the order confirmation screen can be shown to the user. 
+Verifies the payment gateway transaction. 
 
-If the payment method did not use a redirection flow, proceed to step 4.
+This state is only required when the user selected payment option is `.paymentGateway`. 
 
-**Step 4** - verify payment. The backend verifies that the payment has been completed. 
+* If it is successful, the order is placed successfully
+* Else, it'll return the relevant error
 
 ```kotlin
 checkoutBuilder.verifyPayment(
     transactionId: String, gwTxnId: String, transactionStatus: Int
 ): Observable<PaymentCallbackResponse>
-``` 
-**params**
-- transactionId - Transaction Id from the payment init response
-- gwTxnId - Payment gateway transaction id
-- transactionStatus - Status of the transaction it can have the following values
-`0` - Transaction success
-`1` - Transaction failed
-`5` - Transaction cancelled 
+```
 
-The payment is completed after this step
- 
+# Other helper methods:
 
+### Payment modes
 
+Returns the list of supported payment options by the UrbanPiper system. Here is how it can be called:
 
+```kotlin
+val paymentOptionsArray = checkoutBuilder.getPaymentModes()
+```
 
+### Clear coupon
 
+Removes the coupon code that was applied and the `validateCoupon` response in the `CheckoutBuilder`. Here is how it can be called:
+
+```kotlin
+checkoutBuilder.clearCoupon()
+```
 
 
