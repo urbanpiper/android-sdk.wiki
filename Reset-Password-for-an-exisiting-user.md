@@ -1,4 +1,4 @@
-# Reset Password
+## Reset Password
 
 The password may need to be reset because the user has forgotten the password. 
 
@@ -15,17 +15,21 @@ Reset password is a two step process
 1. Send the password reset OTP to the user via SMS/ Email.
 2. Verify the token sent via SMS/ Email and update the password.
 
-**Step 1** - The reset password OTP is sent to user by calling the method below,
+### **Step 1** 
+
+The UrbanPiper system checks to see if the user exists in the system. If the user exists an OTP is sent to their number. The reset password OTP is sent to user by calling the method below,
 
 | Params | Description |
 |--------| ----- |
 | phone  | Phone number of the user |
 
+
 ```kotlin
 resetPasswordBuilder.sendResetPasswordOTP(phone: String): Observable<GenericResponse> 
 ```
 
-**Step 2** - The password can be reset with the method below,
+### **Step 2** 
+Using the `OTP` received from the previous step, the password for the user can be reset by calling the method below, 
 
 | Params | Description |
 | -------- | ----- |
@@ -33,6 +37,7 @@ resetPasswordBuilder.sendResetPasswordOTP(phone: String): Observable<GenericResp
 | newPassword | New password set by the user  |
 | confirmPassword | This should be the same as the new password, for server side verification |
 | OTP | The otp sent to the user | 
+
 
 ```kotlin
 resetPasswordBuilder.resetPassword(phone: String, newPassword: String,confirmPassword: String, otp: String):Observable<GenericResponse>
