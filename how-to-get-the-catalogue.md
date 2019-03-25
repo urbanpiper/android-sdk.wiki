@@ -29,7 +29,7 @@ Here is how category method can be called:
 | locationId | Pass the Store.bizLocationId of the nearest store to the user to get the store specific category items. Pass a `-1` reference to get the generic category items |
 
 ```kotlin
-getCategories(locationId: Int): Observable<CategoriesResponse>
+val observable = getCategories(locationId: Int): Observable<CategoriesResponse>
 ```
 
 ### Get Category Items
@@ -46,7 +46,7 @@ Items are the products in the catalogue that can be ordered. These items can be 
 | limit | `Default - 20` The number of items to be fetched from the next call |
 
 ```kotlin
-getCategoryItems(categoryId: Int, locationId: String, offset: Int, limit: Int): Observable<CategoryItemResponse>
+val observable = getCategoryItems(categoryId: Int, locationId: String, offset: Int, limit: Int): Observable<CategoryItemResponse>
 ```
 
 ### Get filter and sort options
@@ -60,6 +60,6 @@ UrbanPiper SDK supports filter and sort on each category, the supported filter a
 | categoryId  | The `Category.id` for which the filter and sort options are to be retrieved |
 
 ```kotlin
-getFilterAndSortOptions(categoryId: Int ) : Observable<FilterAndSortOptionsResponse>
+val observable = getFilterAndSortOptions(categoryId: Int ) : Observable<FilterAndSortOptionsResponse>
 ```
 
