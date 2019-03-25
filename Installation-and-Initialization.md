@@ -16,11 +16,11 @@ The required parameters are,
 
 | Params  | Description |
 | ------------- | ------------- |
-| BizId | Business id of the merchant for whom the app is being built |
-| ApiUsername  | API username used internally in the SDK to connect to the backend |
-| ApiKey | API key used internally in the SDK to connect to the backend |
-| Callback<UserBizInfoResponse> | Callback<T> is a class in the UPSDK used to return network response results. Callback is of type `UserBizInfoResponse`. If the user is logged in it returns the user's info, otherwise it returns an error. |
-| Language | This is an optional field. The default language is set the ```en```. Other languages can be configured (eg. ```hi```)    |
+| BizId | This is your Business ID in UrbanPiper System. |
+| ApiUsername  | This is your API Username in Urbanpiper System. |
+| ApiKey | This is your API Key in UrbanPiper System. |
+| Callback<UserBizInfoResponse> | Callback<T> is a class in the UPSDK used to return network response results. In this case, Callback is of type `UserBizInfoResponse`. If the user is logged in it returns the user's info, otherwise it returns an error. |
+| Language | This is an `optional` field. The default language is set the ```en```. Other languages can be configured (eg. ```hi```)    |
 
 #### Example 
 
