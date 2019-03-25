@@ -12,7 +12,7 @@ This section provided a step-by-step guide to install & initialise UrbanPiper SD
 - **[Users & Authentication](https://github.com/urbanpiper/android-sdk/wiki/User)** <br>
 This section covers various user management use-cases like signing in an existing user, resetting the password of an existing user, registering a new user & finally getting user data of a logged-in user.
 
-- **[Ordering Use cases](https://github.com/urbanpiper/android-sdk/wiki/Use-cases)** <br>
+- **[Ordering Usecases](https://github.com/urbanpiper/android-sdk/wiki/Use-cases)** <br>
 The core of UrbanPiper is the online ordering flow. This section talks about the various use-cases involved in the ordering flow like associating the nearest store, fetching catalogue, managing online cart & finally checkout workflow. 
 
 - **[Miscellaneous](https://github.com/urbanpiper/android-sdk/wiki/Miscellaneous)** <br> 
