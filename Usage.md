@@ -8,12 +8,11 @@ Each method can be called in two different ways,
 
 **Case 1** 
 
-The result is returned as a `Callback<T>` which is passed in as a param. The `Callback<T>` is always passed in as the last param.  This method returns a `CancellableTask` using which the task can be cancelled by calling ```cancellableTask.cancel()```. 
+In this case, the result from the network request is returned as a `Callback<T>`, the `Callback<T>` is passed into the method as a param. This method returns a `CancellableTask` using which the task can be cancelled by calling ```cancellableTask.cancel()```. 
 
-```Callback<T>``` is a custom callback class in the SDK that is used to return the result of the network request.
+```Callback<T>``` where `T` is the type of response returned, it is a custom callback class in the SDK that is used to return the result of the network request. 
 
 Eg in kotlin: 
-
 
 ```kotlin
  val cancellableTask = upClient.getBanners(object : Callback<BannerResponse>{
