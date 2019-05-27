@@ -12,7 +12,7 @@ The ```UPClientBuilder``` must be used to create an object of the type ```UPClie
 
 The required parameters are,
 
-```bizId```, `ApiUsername`, `Apikey` can be obtained by contacting the technical team at support@urbanpiper.com
+```bizId```, `ApiUsername`, `Apikey`, they can be obtained by contacting the technical team at support@urbanpiper.com
 
 | Params  | Description |
 | ------------- | ------------- |
