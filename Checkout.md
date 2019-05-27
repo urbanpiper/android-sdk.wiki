@@ -4,8 +4,7 @@ Checkout workflow represents a standard checkout procedure in UrbanPiper system.
 
 The SDK provides something called a `CheckoutBuilder` that will help in managing these states & workflow. However, before we jump on to the technical details of each state, let's first understand the logical flow through this diagram: 
 
-![](https://user-images.githubusercontent.com/19944703/54951431-9f0b7780-4f69-11e9-9815-30172cd855e8.png)
-
+![](https://user-images.githubusercontent.com/19944703/58422773-14eaa700-80b1-11e9-9b55-beacb8ced937.png)
 
 Two important pointers: 
 - When a previous state is changed, then all the states following that become invalid. For example, if the user is at `Initiate Payment` state, but the user changes the cart — then the cart has to be validated again and all the following states (`Validate Coupon` & `Initiate Payment`) are invalid. 
