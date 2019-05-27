@@ -67,7 +67,7 @@ checkoutBuilder.validateCoupon(couponCode: String, body: ValidateCouponBody)
 
 Initiating the payment initiates the online payment. It also creates a provisional order in the UrbanPiper system. 
 
-Users are moved to this state, only if they chose an online payment option. 
+Users are moved to this state, only if they chose an online payment option(i.e. not cash on delivery). 
 
 Here is how this method can be called:
 
