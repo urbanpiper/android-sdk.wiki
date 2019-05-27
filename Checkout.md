@@ -89,6 +89,10 @@ fun initPayment(
 
 > Note: Each time the payment option is changed, this method needs to be called again to update the state
 
+### Payment through external 
+
+The after the initPayment step, make the payment through the external gateway, if the payment is successful proceed to the next step. If the payment is not successful, the payment process has to be restarted by placing provisional order again.
+
 ### Place order
 
 This state is the final state for placing an order in the UrbanPiper system. However, if the user used an online payment option, payment validation needs to be done. 
