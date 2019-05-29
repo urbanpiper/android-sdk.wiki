@@ -22,4 +22,4 @@ For things that aren't covered in this documentation, you can refer to the class
 https://urbanpiper.github.io/android-sdk/
 
 For a list of all possible methods,
-https://urbanpiper.github.io/android-sdk/com.urbanpiper.upsdk.dataprovider/-u-p-client/ 
+https://urbanpiper.github.io/android-sdk/com.urbanpiper.upsdk.dataprovider/-u-p-client-default/
