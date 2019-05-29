@@ -19,3 +19,7 @@ The core of UrbanPiper is the online ordering flow. This section talks about the
 This section covers some of the additional helper methods that are useful but aren't covered in the ordering use-cases. 
 
 For things that aren't covered in this documentation, you can refer to the class document here.
+https://urbanpiper.github.io/android-sdk/
+
+For a list of all possible methods,
+https://urbanpiper.github.io/android-sdk/com.urbanpiper.upsdk.dataprovider/-u-p-client/ 
